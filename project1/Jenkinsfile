@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage('Build image') {
             steps {
-                dir('Front End Projects/project1') {
+                dir('project1') {
                     sh 'docker build --pull -t "$IMAGE_NAME:$BUILD_NUMBER" .'
                 }
             }
