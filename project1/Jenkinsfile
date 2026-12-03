@@ -1,10 +1,15 @@
 pipeline {
-    agent any
+    agent {
         docker {
             image 'nginx:alpine'
             args '-v /var/run/docker.sock:/var/run/docker.sock'
         }
     }
+
+     triggers {
+    githubPush()
+  }
+
     environment {
         IMAGE_NAME = 'roadmapsh-site'
         CONTAINER_NAME = 'roadmapsh-site'
