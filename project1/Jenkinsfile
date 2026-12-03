@@ -15,8 +15,13 @@ pipeline {
         CONTAINER_NAME = 'roadmapsh-site'
         SITE_PORT = '9090'
     }
-
+    
+    
     stages {
+        stage('Initialize'){
+        def dockerHome = tool 'myDocker'
+        env.PATH = "${dockerHome}/bin:${env.PATH}"
+    }
         stage('Build image') {
             steps {
                 dir('Front End Projects/project1') {
