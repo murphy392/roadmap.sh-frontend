@@ -1,6 +1,9 @@
 pipeline {
     agent {
-        label 'docker'
+        docker {
+            image 'nginx:alpine'
+            args '-v /var/run/docker.sock:/var/run/docker.sock'
+        }
     }
 
     environment {
