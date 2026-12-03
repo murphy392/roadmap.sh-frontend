@@ -14,6 +14,7 @@ pipeline {
     stages {
         stage('Build image') {
             steps {
+                echo "Building Docker image: $IMAGE_NAME:$BUILD_NUMBER"
                 dir('Front End Projects/project1') {
                     sh 'docker build --pull -t "$IMAGE_NAME:$BUILD_NUMBER" .'
                 }
@@ -22,6 +23,7 @@ pipeline {
 
         stage('Deploy') {
             steps {
+                echo "Deploying Docker container: $CONTAINER_NAME on port $SITE_PORT"
                 sh '''
                     set -eu
                     if docker container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
