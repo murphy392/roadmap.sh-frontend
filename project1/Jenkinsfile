@@ -1,17 +1,17 @@
 pipeline {
-    agent { dockerfile true
+    agent {
+        dockerfile true
     }
 
-     triggers {
-    githubPush()
-  }
+    triggers {
+        githubPush()
+    }
 
     environment {
         IMAGE_NAME = 'roadmapsh-site'
         CONTAINER_NAME = 'roadmapsh-site'
         SITE_PORT = '9090'
     }
-    
     
     stages {
         stage('Build image') {
