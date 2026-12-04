@@ -1,14 +1,10 @@
 pipeline {
     agent {
         docker {
-            image 'nginx:latest'
-            args '-v /var/run/docker.sock:/var/run/docker.sock'
+           dockerfile true
         }
     }
 
-    triggers {
-        githubPush()
-    }
 
     environment {
         IMAGE_NAME = 'roadmapsh-site'
