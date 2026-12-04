@@ -1,0 +1,41 @@
+pipeline {
+    
+    agent any
+
+    environment {
+        CONTAINER_NAME = 'roadmapsh-site'
+        SITE_PORT = '9090'
+    }
+    
+    stages {
+        stage('Build image') {
+            steps {
+                echo "Building Docker image: roadmapsh-site"
+                dir('project1') {
+                    sh '''
+                    docker build -t roadmapsh-site .
+                    '''
+                //     // sh 'docker build -t "roadmapsh-site" .'
+                }
+            }
+        }
+
+
+        stage('Deploy') {
+            steps {
+                echo "Deploying Docker container: roadmapsh-site on port $SITE_PORT"
+                sh '''
+                    set -eu
+                    if docker container inspect "roadmapsh-site" >/dev/null 2>&1; then
+                        docker rm -f "roadmapsh-site"
+                    fi
+                    docker run -d \
+                        --name "roadmapsh-site" \
+                        --restart unless-stopped \
+                        -p "$SITE_PORT:80" \
+                        "roadmapsh-site"
+                '''
+            }
+        }
+    }
+}
