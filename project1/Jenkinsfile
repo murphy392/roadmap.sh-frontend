@@ -10,15 +10,12 @@ pipeline {
     stages {
         stage('Build image') {
             steps {
-                echo "Building Docker image: project1:$BUILD_NUMBER"
+                echo "Building Docker image: roadmapsh-site"
                 dir('project1') {
                     sh '''
-                    pwd
-                    find . -maxdepth 3 -iname 'Dockerfile*'
-                    docker build -t project1-$BUILD_NUMBER .
-                    
+                    docker build -t roadmapsh-site .
                     '''
-                //     // sh 'docker build -t "project1:$BUILD_NUMBER" .'
+                //     // sh 'docker build -t "roadmapsh-site" .'
                 }
             }
         }
@@ -26,17 +23,17 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo "Deploying Docker container: $CONTAINER_NAME on port $SITE_PORT"
+                echo "Deploying Docker container: roadmapsh-site on port $SITE_PORT"
                 sh '''
                     set -eu
-                    if docker container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
-                        docker rm -f "$CONTAINER_NAME"
+                    if docker container inspect "roadmapsh-site" >/dev/null 2>&1; then
+                        docker rm -f "roadmapsh-site"
                     fi
                     docker run -d \
-                        --name "$CONTAINER_NAME" \
+                        --name "roadmapsh-site" \
                         --restart unless-stopped \
                         -p "$SITE_PORT:80" \
-                        "project1:$BUILD_NUMBER"
+                        "roadmapsh-site"
                 '''
             }
         }
