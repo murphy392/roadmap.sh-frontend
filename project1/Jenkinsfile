@@ -14,7 +14,6 @@ pipeline {
                 dir('Front End Projects/project1') {
                     sh '''
                     pwd
-                    ls -la Dockerfile
                     find . -maxdepth 3 -iname 'Dockerfile*'
                     docker build -t project1-$BUILD_NUMBER .
                     
