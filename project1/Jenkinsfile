@@ -5,7 +5,7 @@ pipeline {
         githubPush()
     }
 
-    environment {
+    env {
         IMAGE_NAME = 'roadmapsh-site'
         CONTAINER_NAME = 'roadmapsh-site'
         SITE_PORT = '9090'
