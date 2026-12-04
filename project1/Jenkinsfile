@@ -11,7 +11,7 @@ pipeline {
         stage('Build image') {
             steps {
                 echo "Building Docker image: roadmapsh-site"
-                dir('project1') {
+                dir('project3') {
                     sh '''
                     docker build -t roadmapsh-site .
                     '''
