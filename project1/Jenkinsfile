@@ -15,6 +15,7 @@ pipeline {
                     sh '''
                     pwd
                     ls -la Dockerfile
+                    find . -maxdepth 3 -iname 'Dockerfile*'
                     docker build -t project1-$BUILD_NUMBER .
                     
                     '''
