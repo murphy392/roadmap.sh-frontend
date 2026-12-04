@@ -18,7 +18,7 @@ pipeline {
     
     stages {
         stage('Build image') {
-
+            agent any
             steps {
                 echo "Building Docker image: $IMAGE_NAME:$BUILD_NUMBER"
                 dir('Front End Projects/project1') {
