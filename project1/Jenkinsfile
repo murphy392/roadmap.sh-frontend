@@ -1,7 +1,7 @@
 pipeline {
     agent {
         docker {
-            image 'nginx:alpine'
+            image 'nginx:latest'
             args '-v /var/run/docker.sock:/var/run/docker.sock'
         }
     }
