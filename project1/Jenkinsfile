@@ -14,7 +14,7 @@ pipeline {
                 dir('Front End Projects/project1') {
                     sh '''
                     pwd
-                    find Dockerfile /
+                    find / Dockerfile
                     docker build -t "project1:$BUILD_NUMBER" .
                     
                     '''
