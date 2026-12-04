@@ -11,13 +11,15 @@ pipeline {
         stage('Build image') {
             steps {
                 echo "Building Docker image: project1:$BUILD_NUMBER"
-                // dir('Front End Projects/project1') {
+                dir('Front End Projects/project1') {
                     sh '''
+                    pwd
+                    ls -la Dockerfile
                     docker build -t project1-$BUILD_NUMBER .
                     
                     '''
                 //     // sh 'docker build -t "project1:$BUILD_NUMBER" .'
-                // }
+                }
             }
         }
 
