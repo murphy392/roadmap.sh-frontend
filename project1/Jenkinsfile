@@ -13,20 +13,21 @@ pipeline {
     
     stages {
         stage('Build image') {
-            // steps {
-            //     echo "Building Docker image: $IMAGE_NAME:$BUILD_NUMBER"
-            //     dir('Front End Projects/project1') {
-            //         //sh 'docker build --pull -t "$IMAGE_NAME:$BUILD_NUMBER" .'
-            //         sh 'docker build -t "$IMAGE_NAME:$BUILD_NUMBER" .'
-            //     }
-            // }
-
-            agent {
+        agent {
                 docker {
                     image 'nginx:alpine'
                     args '-v /var/run/docker.sock:/var/run/docker.sock'
                 }
             }
+            steps {
+                echo "Building Docker image: $IMAGE_NAME:$BUILD_NUMBER"
+                dir('Front End Projects/project1') {
+                    //sh 'docker build --pull -t "$IMAGE_NAME:$BUILD_NUMBER" .'
+                    sh 'docker build -t "$IMAGE_NAME:$BUILD_NUMBER" .'
+                }
+            }
+
+
         }
 
 
