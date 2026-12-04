@@ -11,7 +11,7 @@ pipeline {
         stage('Build image') {
             steps {
                 echo "Building Docker image: project1:$BUILD_NUMBER"
-                dir('Front End Projects/project1') {
+                dir('project1') {
                     sh '''
                     pwd
                     find . -maxdepth 3 -iname 'Dockerfile*'
